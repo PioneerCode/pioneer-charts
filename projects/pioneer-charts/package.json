@@ -38,7 +38,7 @@
     "type": "git",
     "url": "git+https://github.com/PioneerCode/pioneer-charts.git"
   },
-  "version": "22.2.30",
+  "version": "22.2.31",
   "license": "MIT",
   "peerDependencies": {
     "@angular/core": "^22.1.0",

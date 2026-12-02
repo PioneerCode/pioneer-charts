@@ -805,10 +805,14 @@ export class PlaChartBuilder extends PcacChart {
         },
       });
 
+      // A point with no value keeps its (hidden, see `pointDisplay`) group, so the others keep their
+      // index, but draws no mark: it has nowhere to rise to, and each would be placed at NaN.
+      const plotted = points.filter((d: PcacData) => hasValue(d));
+
       // A dot too small to point at (or not drawn at all, `pointRadius: 0`) gets a transparent
       // target of the smallest hovered size underneath it, so the pointer can still find the point.
       if (this.dotRadius < MIN_ACTIVE_DOT_RADIUS) {
-        points.filter((d: PcacData) => !d.image)
+        plotted.filter((d: PcacData) => !d.image)
           .append('circle')
           .attr('class', 'dot-hit')
           .attr('cx', (d: PcacData) => this.offsetOf(d).dx)
@@ -817,7 +821,7 @@ export class PlaChartBuilder extends PcacChart {
           .attr('fill', 'transparent');
       }
 
-      points.filter((d: PcacData) => !d.image)
+      plotted.filter((d: PcacData) => !d.image)
         .append('circle')
         .attr('class', 'dot')
         // A point's own color, flagging it among the rest, or its series'
@@ -837,7 +841,7 @@ export class PlaChartBuilder extends PcacChart {
       // a non-square image still lands centered on the point. x/y offset by half the box so the
       // box (not its top-left corner) is centered on the point group's origin, matching where a
       // dot sits.
-      points.filter((d: PcacData) => !!d.image)
+      plotted.filter((d: PcacData) => !!d.image)
         .append('image')
         .attr('class', 'dot-image')
         .attr('href', (d: PcacData) => d.image as string)
@@ -853,7 +857,7 @@ export class PlaChartBuilder extends PcacChart {
       // Gauge rings around the image box or the dot, rising in with the mark they surround.
       if (this.pointGauge) {
         const markRadius = (d: PcacData) => d.image ? Math.max(maxWidth, maxHeight) / 2 : this.hoverDotRadius;
-        drawPointGauges(points, this.pointGauge, markRadius)
+        drawPointGauges(plotted, this.pointGauge, markRadius)
           .style('--pcac-point-gauge-series-color', () => this.colors[index])
           .attr('transform', (d: PcacData) => `translate(${this.offsetOf(d).dx}, ${rise(d)})`)
           .transition()
@@ -934,9 +938,13 @@ export class PlaChartBuilder extends PcacChart {
    * Where a point's group goes: its true coordinate, plus - for a fanned-out point - however far
    * its ring had to be shifted to stay inside the plot area at these scales. The shift is on the
    * group rather than the child because it changes as zoom moves the coordinate (the ring offset,
-   * on the child, doesn't), and this is the one attribute zoom already updates.
+   * on the child, doesn't), and this is the one attribute zoom already updates. None for a point
+   * with no value, which has no coordinate (and is hidden, see `pointDisplay`).
    */
-  private pointTransform(d: PcacData, i: number, scales: PlaChartScales): string {
+  private pointTransform(d: PcacData, i: number, scales: PlaChartScales): string | null {
+    if (!hasValue(d)) {
+      return null;
+    }
     const { x, y } = this.pointPlacement(d, i, scales);
     return `translate(${x}, ${y})`;
   }

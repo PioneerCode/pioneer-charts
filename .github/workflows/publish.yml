@@ -16,12 +16,16 @@ name: Publish
 #           deploys the docs site (built in `test` against the same dist) to GitHub Pages, so the
 #           site never gets ahead of what's on npm. deploy-angular.yml is the manual fallback for
 #           docs-only changes that don't warrant a release.
+#
+# It can also be started by hand (Actions -> Publish -> Run workflow), to publish the version on
+# main without a push; run from any other branch, it fails the first step.
 
 on:
   push:
     branches: [main]
     paths:
       - projects/pioneer-charts/package.json
+  workflow_dispatch:
 
 # Never cancel a publish mid-flight; queue a second bump behind the first instead.
 concurrency:
@@ -47,11 +51,16 @@ jobs:
       should_publish: ${{ steps.version.outputs.should_publish }}
     steps:
       # A squash, merge-commit, or rebase merge all associate the resulting commit(s) on main with
-      # the PR; a commit pushed straight to main is associated with nothing.
+      # the PR; a commit pushed straight to main is associated with nothing. A run by hand can be
+      # started from any branch, whose tip may be a merged PR's head, so it must also be main's.
       - name: Require a merged pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "::error::Publishing only runs from main, not ${GITHUB_REF}."
+            exit 1
+          fi
           pr=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
             --jq '[.[] | select(.merged_at != null and .base.ref == "main")][0].number // empty')
           if [[ -z "$pr" ]]; then

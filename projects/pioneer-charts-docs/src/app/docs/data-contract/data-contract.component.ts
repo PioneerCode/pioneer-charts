@@ -63,6 +63,11 @@ export class DataContractComponent {
    */
   color?: string;
   /**
+   * Line charts only, on a series: draws its line dashed, e.g. a target
+   * beside the reading it's for. Its points keep their whole dots.
+   */
+  dashed?: boolean;
+  /**
    * Your own identifier for the item, e.g. a record's primary key. Never
    * drawn; carried through so a click output can be traced back to its record.
    */

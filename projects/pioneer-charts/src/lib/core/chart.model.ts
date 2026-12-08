@@ -322,6 +322,16 @@ export class PcacData {
   color?: string
 
   /**
+   * Draws this series' line dashed - a target or a forecast beside the reading it's for, say, in
+   * the same color. Its points keep their whole dots. Currently honored by the line chart only, on
+   * a series (top-level) `PcacData`. Say what the dashes mean in words too (a legend's label, the
+   * chart's `ariaLabel`).
+   *
+   * Optional for the same reason as `image`.
+   */
+  dashed?: boolean
+
+  /**
    * The consumer's own identifier for this item - a record's primary key, say. Nothing draws or
    * labels it; it's carried through untouched so a click output (`dotClicked`, `barClicked`,
    * `sliceClicked`, `itemClicked`) can be traced back to the record it came from. Click outputs

@@ -556,12 +556,12 @@ export class PlaChartBuilder extends PcacChart {
       if (type === PcacLineAreaPlotChartConfigType.Area) {
         this.drawArea(config.data[i].data, i, config.data[i].hide);
       } else if (type === PcacLineAreaPlotChartConfigType.Line) {
-        this.drawLine(config.data[i].data, i, config.data[i].hide);
+        this.drawLine(config.data[i].data, i, config.data[i].hide, config.data[i].dashed);
       }
     }
   }
 
-  private drawLine(lineData: PcacData[], index: number, hide = false): void {
+  private drawLine(lineData: PcacData[], index: number, hide = false, dashed = false): void {
     this.svg.append('g')
       .attr('class', 'lines')
       .attr('clip-path', `url(#${this.plotClipPathId})`)
@@ -571,6 +571,7 @@ export class PlaChartBuilder extends PcacChart {
       // Set up front rather than on the transition, so a zoom interrupting it (see the zoom
       // handler) doesn't leave the line uncolored, or a hidden one showing.
       .attr('stroke', this.colors[index])
+      .attr('stroke-dasharray', dashed ? '6 4' : null)
       .attr('fill', 'none')
       .attr('style', hide ? 'display: none' : null)
       .attr('d', this.lineGenerator(this.startData))

@@ -1,3 +1,11 @@
+<a name="22.2.33"></a>
+# [v22.2.33]
+
+### Added
+  - Line chart: `dashed` on a series - its line drawn dashed, for a target, setpoint or forecast
+    beside the reading it's for, in the same color. Its points keep their whole dots; series
+    without it are unchanged. New Dashed lines section on the Line Chart page.
+
 <a name="22.2.31"></a>
 # [v22.2.31]
 

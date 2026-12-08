@@ -7,6 +7,7 @@ import { ChartCard } from '../../../layout/chart-card/chart-card';
 import { ChartContract } from '../../../layout/chart-contract/chart-contract';
 import { LayoutCode } from '../../../layout/code/code';
 import { freeSpaceConfig } from './point-color-demo';
+import { setpointConfig } from './dashed-line-demo';
 
 @Component({
   selector: 'pc-line-chart',
@@ -37,5 +38,16 @@ const config: PcacLineChartConfig = {
   data: [{ key: 'Free space', value: null, hide: false, data: points }],
   yAxis: { format: PcacFormatEnum.Percentage, domainMin: 0, domainMax: 0.5 },
   referenceLines: [{ axis: 'y', value: 0.1, label: 'Threshold 10%' }],
+};`;
+
+  protected readonly setpointConfig = setpointConfig();
+  dashedLineCode = `// The reading solid, the setpoint it's held to dashed, in one color
+const config: PcacLineChartConfig = {
+  ...new PcacLineChartConfig(),
+  colorOverride: ['#2a78d6', '#2a78d6'],
+  data: [
+    { key: 'Temperature', value: null, hide: false, data: readings },
+    { key: 'Setpoint', value: null, hide: false, dashed: true, data: setpoints },
+  ],
 };`;
 }

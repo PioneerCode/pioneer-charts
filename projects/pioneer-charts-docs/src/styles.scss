@@ -72,6 +72,8 @@ html {
     --pcac-axis-tick-color: #adb5bd;
     --pcac-axis-line-color: #adb5bd;
     --pcac-grid-color: #3a3f46;
+    // A band without its own color: a shade quieter than the grid, where the theme's light gray would glare
+    --pcac-band-color: #2a2e33;
     --pcac-fan-out-spoke-color: #6c757d;
     --pcac-fan-out-anchor-color: #adb5bd;
     --pcac-donut-center-label-color: #f8f9fa;

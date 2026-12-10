@@ -135,6 +135,30 @@ export class PcacReferenceLine {
 }
 
 /**
+ * A shaded span of the plot between two values on an axis (see `PcacLineAreaChartConfig.bands`):
+ * the hours a setting was on, a range the values should stay within. Drawn over the grid and under
+ * the reference lines and the series, clipped to the plot area, and moved with zoom like the data.
+ */
+export class PcacBand {
+  /** Which axis `start` and `end` are on: `'x'` shades the plot's full height, `'y'` its full width. */
+  axis: 'x' | 'y' = 'x'
+
+  /**
+   * Where the span begins and ends, in the axis's own terms (as `PcacReferenceLine.value`), either
+   * way round. A band whose ends don't place (a date that won't parse) isn't drawn.
+   */
+  start: number | string = 0
+  end: number | string = 0
+
+  /**
+   * Any CSS color for the fill; give it with its own transparency, as it lies under the series.
+   * Theme default `$gray-100`. Applied as `--pcac-band-color` on the band, so a stylesheet can set
+   * it on an ancestor instead (a config value wins).
+   */
+  color?: string
+}
+
+/**
  * Text pinned to the plot area's corners (see `PcacLineAreaChartConfig.cornerLabels`) - names for
  * the regions the plot divides into, such as the quadrants between two reference lines. Drawn in
  * the corners of the plot's frame, so they stay put when the chart is zoomed - give `split` to have
@@ -221,6 +245,13 @@ export class PcacLineAreaChartConfig extends PcacAxisChartConfig {
    * one carries meaning, say so in the chart's `ariaLabel`.
    */
   referenceLines?: Partial<PcacReferenceLine>[]
+
+  /**
+   * Shaded spans between two values on either axis (see `PcacBand`). None when not set. Hidden from
+   * screen readers like the grid, so when they carry meaning, say so in the chart's `ariaLabel` or a
+   * legend.
+   */
+  bands?: Partial<PcacBand>[]
 
   /**
    * Draw each point's `gauge` as a ring around its mark (see `PcacData.gauge`). Off when not set;

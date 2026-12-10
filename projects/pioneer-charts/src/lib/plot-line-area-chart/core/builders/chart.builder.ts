@@ -26,6 +26,7 @@ import { buildZoomBehavior } from './zoom-behavior.builder';
 import { hasValue } from './has-value';
 import { drawRange, rangeExtent } from './point-range.builder';
 import { drawPointGauges, gaugeExtent, hasGauge } from './point-gauge.builder';
+import { drawBands, positionBands } from './bands.builder';
 import { drawCornerLabels, drawReferenceLines, positionCornerLabels, positionReferenceLines, raiseLabels } from './reference-lines.builder';
 import { PlaCoincidentGroup, PlaCoincidentPoint, PlaPoint, PlaPointOffset, fanOutOffsets, fanOutRadius, fanOutShift, findCoincidentGroups } from './fan-out.builder';
 
@@ -274,8 +275,10 @@ export class PlaChartBuilder extends PcacChart {
           .attr('x2', (member: PlaCoincidentPoint) => this.spokeEnd(member, zoomedScales).dx)
           .attr('y2', (member: PlaCoincidentPoint) => this.spokeEnd(member, zoomedScales).dy);
 
-        // Reference lines sit at data values, so they move with it; corner labels are pinned to the
-        // frame and stay put, but one whose region of `split` has left its corner is hidden.
+        // Reference lines and bands sit at data values, so they move with it; corner labels are
+        // pinned to the frame and stay put, but one whose region of `split` has left its corner is
+        // hidden.
+        positionBands(this.svg, zoomedScales, this.xAxis.format, this.width, this.height);
         positionReferenceLines(this.svg, zoomedScales, this.xAxis.format, this.width, this.height);
         positionCornerLabels(this.svg, this.config.cornerLabels, zoomedScales, this.xAxis.format, this.width, this.height);
 
@@ -314,7 +317,8 @@ export class PlaChartBuilder extends PcacChart {
 
     this.drawGrids(this.scales.x, this.scales.y);
 
-    // Over the grid, under the series: guides, not data.
+    // Over the grid, under the series: guides, not data. The bands under the lines and labels.
+    drawBands(this.svg, config.bands, this.scales, this.xAxis.format, this.width, this.height, this.plotClipPathId);
     drawCornerLabels(this.svg, config.cornerLabels, this.scales, this.xAxis.format, this.width, this.height);
     drawReferenceLines(this.svg, config.referenceLines, this.scales, this.xAxis.format, this.width, this.height, this.plotClipPathId);
 

@@ -33,10 +33,13 @@ function config(extra: Partial<PcacLineAreaChartConfig> = {}): PcacLineAreaChart
   };
 }
 
-function build(cfg: PcacLineAreaChartConfig): { builder: PlaChartBuilder; svg: SVGSVGElement } {
+function build(
+  cfg: PcacLineAreaChartConfig,
+  type = PcacLineAreaPlotChartConfigType.Line,
+): { builder: PlaChartBuilder; svg: SVGSVGElement } {
   const builder = TestBed.runInInjectionContext(() => new PlaChartBuilder());
   const elm = chartElm(800);
-  builder.buildChart(elm, cfg, PcacLineAreaPlotChartConfigType.Line);
+  builder.buildChart(elm, cfg, type);
   return { builder, svg: elm.nativeElement };
 }
 
@@ -117,14 +120,18 @@ describe('PlaChartBuilder bands', () => {
     expect(plain.style.getPropertyValue('--pcac-band-color')).toBe('');
   });
 
-  it('draws them over the grid and under the reference lines and the series', () => {
-    const { svg } = build(config({ bands: [{ start: 20, end: 40 }], referenceLines: [{ value: 50 }] }));
+  it.each([
+    [PcacLineAreaPlotChartConfigType.Line, '.lines'],
+    [PcacLineAreaPlotChartConfigType.Area, '.areas'],
+    [PcacLineAreaPlotChartConfigType.Plot, '.dots'],
+  ])('draws them on a %s chart over the grid and under the reference lines and the series (%s)', (type, series) => {
+    const { svg } = build(config({ bands: [{ start: 20, end: 40 }], referenceLines: [{ value: 50 }] }), type);
     const bands = svg.querySelector('.bands')!;
     const follows = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
     expect(follows(svg.querySelector('.pcac-grid')!, bands)).toBe(true);
     expect(follows(bands, svg.querySelector('.reference-lines')!)).toBe(true);
-    expect(follows(bands, svg.querySelector('.lines')!)).toBe(true);
+    expect(follows(bands, svg.querySelector(series)!)).toBe(true);
   });
 
   it('moves the bands with zoom', () => {

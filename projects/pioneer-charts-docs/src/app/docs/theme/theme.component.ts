@@ -52,6 +52,7 @@ export class ThemeComponent {
   --pcac-axis-tick-color: #adb5bd;
   --pcac-axis-line-color: #adb5bd;
   --pcac-grid-color: #495057;
+  --pcac-band-color: #343a40;
   --pcac-fan-out-spoke-color: #6c757d;
   --pcac-fan-out-anchor-color: #adb5bd;
   --pcac-point-range-color: #adb5bd;

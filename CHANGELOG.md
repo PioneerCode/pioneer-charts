@@ -5,7 +5,8 @@
   - Line/area/plot: `bands` (`PcacBand`) - shaded spans between two values on either axis, for the
     hours a setting was on or a range the values should stay within. Drawn over the grid and under
     the reference lines and the series, clipped to the plot and moved with zoom; `color` per band,
-    theme default `$gray-100`. New Bands section on the Line Chart page.
+    theme default `$gray-100` (`--pcac-band-color`, set by the docs' dark theme). New Bands section on
+    the Line Chart page, and a `bands` row in the Plot Chart page's config table.
 
 <a name="22.2.33"></a>
 # [v22.2.33]

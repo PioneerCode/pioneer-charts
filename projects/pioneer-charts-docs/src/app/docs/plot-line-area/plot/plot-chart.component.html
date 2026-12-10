@@ -257,6 +257,21 @@
       </td>
     </tr>
     <tr>
+      <td>bands</td>
+      <td>Shaded spans of the plot between two values on an axis, drawn over the grid and under the reference lines
+        and the series, clipped to the plot area and moved with zoom. None when omitted. Each entry:
+        <ul>
+          <li><b>axis</b> &mdash; <code>'x'</code> (the default) shades the plot's full height, <code>'y'</code> its
+            full width.</li>
+          <li><b>start</b>, <b>end</b> &mdash; where the span begins and ends, either way round, in the axis's own
+            terms like a reference line's <b>value</b>. A band whose ends don't place isn't drawn.</li>
+          <li><b>color</b> &mdash; any CSS color for the fill, with its own transparency as it lies under the series,
+            in place of the theme's <code>$gray-100</code>. Applied as <code>--pcac-band-color</code> on the band, so
+            a dark theme can set it on an ancestor &mdash; this site's does.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
       <td>cornerLabels</td>
       <td>Text in the plot area's corners &mdash; <b>topLeft</b>, <b>topRight</b>, <b>bottomLeft</b>,
         <b>bottomRight</b>, each optional &mdash; naming the regions the plot divides into. Pinned to the frame, so

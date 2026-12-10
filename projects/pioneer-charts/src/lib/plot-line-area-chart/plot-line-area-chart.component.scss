@@ -38,6 +38,12 @@
     fill: var(--pcac-reference-line-color, #{imports.$gray-500});
   }
 
+  // `bands` (see PcacBand): a shaded span under the lines, as quiet as the grid. `color` overrides
+  // it through `--pcac-band-color`, on each band.
+  .band {
+    fill: var(--pcac-band-color, #{imports.$gray-100});
+  }
+
   // `pointGauge` (see PcacPointGaugeConfig): a ring around each point with a `gauge`. The arc is
   // the config's `color` (`--pcac-point-gauge-color`, on each `.dots` group) or else the series'
   // own (`--pcac-point-gauge-series-color`, which the builder sets on each ring); the track is

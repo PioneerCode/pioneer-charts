@@ -24,7 +24,7 @@ export function referenceLinePosition(
 }
 
 /** Where `value` sits on `axis`, in plot pixels, or `null` when it doesn't place. */
-function valuePosition(
+export function valuePosition(
   axis: 'x' | 'y',
   value: number | string,
   scales: PlaChartScales,

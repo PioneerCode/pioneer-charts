@@ -8,6 +8,7 @@ import { ChartContract } from '../../../layout/chart-contract/chart-contract';
 import { LayoutCode } from '../../../layout/code/code';
 import { freeSpaceConfig } from './point-color-demo';
 import { setpointConfig } from './dashed-line-demo';
+import { heatingConfig } from './band-demo';
 
 @Component({
   selector: 'pc-line-chart',
@@ -48,6 +49,17 @@ const config: PcacLineChartConfig = {
   data: [
     { key: 'Temperature', value: null, hide: false, data: readings },
     { key: 'Setpoint', value: null, hide: false, dashed: true, data: setpoints },
+  ],
+};`;
+
+  protected readonly heatingConfig = heatingConfig();
+  bandCode = `// The hours the heating was on, shaded under the temperature
+const config: PcacLineChartConfig = {
+  ...new PcacLineChartConfig(),
+  data: [{ key: 'Temperature', value: null, hide: false, data: readings }],
+  bands: [
+    { start: '2026-11-18T03:00:00Z', end: '2026-11-18T08:00:00Z', color: 'rgba(214, 92, 42, 0.12)' },
+    { start: '2026-11-18T15:00:00Z', end: '2026-11-18T19:00:00Z', color: 'rgba(214, 92, 42, 0.12)' },
   ],
 };`;
 }
